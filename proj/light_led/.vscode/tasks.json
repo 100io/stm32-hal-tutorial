@@ -1,0 +1,44 @@
+
+
+// 定义 任务，通常是各种构建、清理、烧录等命令行操作。
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Project (Make)",
+            "type": "shell",
+            "command": "mingw32-make",
+            "args": ["-j4", "all"], // 调用 make 进行构建
+            "group": {
+                "kind": "build",
+                "isDefault": true // 将此任务设为默认的构建任务
+            },
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        // 下面这段配置相当于powershell命令：
+        // openocd -f "${env:OPENOCD_HOME}/share/openocd/scripts/interface/stlink.cfg" -f "${env:OPENOCD_HOME}/share/openocd/scripts/target/stm32f1x.cfg" -c "program build/light_led.hex verify reset exit"
+        {
+            "label": "Download",
+            "type": "shell",
+            "command": "openocd",
+            "args": [
+                "-f",
+                "${env:OPENOCD_HOME}/share/openocd/scripts/interface/stlink.cfg",
+                "-f",
+                "${env:OPENOCD_HOME}/share/openocd/scripts/target/stm32f1x.cfg",
+                "-c",
+                "program build/light_led.hex verify reset exit"
+            ],
+            "problemMatcher":[
+                "$gcc"
+            ],
+            "group": "build" // 这也属于构建组，但不是默认
+        }       
+    ]
+}
